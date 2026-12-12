@@ -33,7 +33,7 @@ export function mondayOf(date) {
 }
 
 export function weekStartSql(column) {
-  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(column)) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?$/.test(column)) {
     throw new Error(`Unsafe column ${column}`);
   }
   return `date(${column}, '-' || ((cast(strftime('%w', ${column}) as integer) + 6) % 7) || ' days')`;
