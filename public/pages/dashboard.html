@@ -1,0 +1,64 @@
+<div class="stack">
+  <div class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="lede">Contacts, sessions and training plans across the last 12 weeks.</p>
+    </div>
+  </div>
+  <p id="page-error" class="banner" hidden></p>
+  <section class="kpi-grid" aria-label="Summary">
+    <a class="card kpi" href="/athletes?status=active">
+      <p class="kpi-label">Active athletes</p>
+      <p class="kpi-value" id="kpi-active">…</p>
+      <p class="kpi-hint">Contacts with status active</p>
+    </a>
+    <a class="card kpi" href="#sessions-chart">
+      <p class="kpi-label">Sessions this week</p>
+      <p class="kpi-value" id="kpi-sessions">…</p>
+      <p class="kpi-hint" id="kpi-sessions-hint">Logged this week</p>
+    </a>
+    <a class="card kpi" href="#attendance-chart">
+      <p class="kpi-label">Attendance rate</p>
+      <p class="kpi-value" id="kpi-attendance">…</p>
+      <p class="kpi-hint" id="kpi-attendance-hint">Last 12 weeks</p>
+    </a>
+    <a class="card kpi" href="/athletes?notSeen=1">
+      <p class="kpi-label">Not seen in 4+ weeks</p>
+      <p class="kpi-value" id="kpi-unseen">…</p>
+      <p class="kpi-hint">No attended session in 28 days</p>
+    </a>
+  </section>
+  <section class="grid-2">
+    <article class="card chart-card" id="sessions-chart" aria-busy="true"><h2>Sessions per week</h2><p class="state">Loading…</p></article>
+    <article class="card chart-card" id="attendance-chart" aria-busy="true"><h2>Attendance rate</h2><p class="state">Loading…</p></article>
+  </section>
+  <section class="grid-2">
+    <article class="card chart-card" id="stages-chart" aria-busy="true"><h2>Plans per stage</h2><p class="state">Loading…</p></article>
+    <article class="card chart-card" id="load-chart" aria-busy="true"><h2>Training load by sport</h2><p class="state">Loading…</p></article>
+  </section>
+  <section class="grid-2">
+    <article class="card chart-card" id="days-chart" aria-busy="true"><h2>Most active days</h2><p class="state">Loading…</p></article>
+    <article class="card" id="top5-card">
+      <div class="card-head">
+        <h2>Top 5 streaks</h2>
+        <a href="/leaderboard">View leaderboard</a>
+      </div>
+      <p class="hint">Consecutive weeks with an attended session.</p>
+      <ol class="top-list" id="top5-list"><li class="state">Loading…</li></ol>
+    </article>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>Recent activity</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>When</th><th>Athlete</th><th>Type</th><th>Detail</th></tr>
+        </thead>
+        <tbody id="recent-body"><tr><td colspan="4" class="state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p id="recent-empty" class="empty" hidden>No activity yet.</p>
+  </section>
+</div>

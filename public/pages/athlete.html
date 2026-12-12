@@ -1,0 +1,62 @@
+<div class="stack" id="athlete-page">
+  <p id="page-error" class="banner" hidden></p>
+  <div class="page-head">
+    <div>
+      <p class="back"><a href="/athletes">Athletes</a></p>
+      <h1 id="athlete-name">Loading…</h1>
+      <p class="lede" id="athlete-sub"></p>
+    </div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-ghost" id="edit-athlete" hidden>Edit</button>
+      <button type="button" class="btn btn-danger" id="delete-athlete" hidden>Delete</button>
+    </div>
+  </div>
+  <section class="grid-2">
+    <article class="card">
+      <h2>Profile</h2>
+      <dl class="profile" id="profile"><div class="state">Loading…</div></dl>
+    </article>
+    <article class="card" id="plan-card">
+      <div class="card-head">
+        <h2>Current plan</h2>
+        <a href="/plans">Plans board</a>
+      </div>
+      <div id="plan-body" class="state">Loading…</div>
+    </article>
+  </section>
+  <section class="grid-2">
+    <article class="card chart-card" id="load-chart" aria-busy="true"><h2>Weekly load</h2><p class="state">Loading…</p></article>
+    <article class="card chart-card" id="attendance-chart" aria-busy="true"><h2>Weekly attendance</h2><p class="state">Loading…</p></article>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>Sessions</h2>
+      <button type="button" class="btn btn-primary" id="add-session">Log session</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Sport</th>
+            <th>Duration</th>
+            <th>Intensity</th>
+            <th>Load</th>
+            <th>Attended</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="session-rows"><tr><td colspan="7" class="state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p id="session-empty" class="empty" hidden>No sessions yet. Log one when you coach them.</p>
+  </section>
+  <section class="card">
+    <div class="card-head">
+      <h2>Notes</h2>
+      <button type="button" class="btn btn-primary" id="add-note">Add note</button>
+    </div>
+    <ul class="notes" id="note-list"></ul>
+    <p id="note-empty" class="empty" hidden>No notes yet.</p>
+  </section>
+</div>

@@ -7,6 +7,7 @@ import { isoDate, utcToday } from "./dates.js";
 import { openDatabase } from "./db.js";
 import { HttpError } from "./errors.js";
 import * as metrics from "./metrics.js";
+import { renderNotFound, renderPage } from "./pages.js";
 import { seed } from "./seed.js";
 import * as store from "./store.js";
 import {
@@ -349,7 +350,7 @@ async function leaderboardHandler({ res, db, query }) {
 add("GET", "/api/leaderboard", leaderboardHandler);
 
 function notFoundHtml() {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not found · Courtside</title></head><body><h1>Page not found</h1><p><a href="/">Back to Courtside</a></p></body></html>`;
+  return renderNotFound();
 }
 
 export async function handleRequest(req, res, db) {
@@ -432,11 +433,10 @@ function sendError(res, error) {
 }
 
 function serveDocument(res, pathname) {
-  if (pathname === "/") {
-    sendHtml(res, 200, "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Courtside</title></head><body><h1>Courtside</h1></body></html>");
-    return true;
-  }
-  return false;
+  const html = renderPage(pathname);
+  if (!html) return false;
+  sendHtml(res, 200, html);
+  return true;
 }
 
 export function startServer({ dbPath, port = 0, seedIfEmpty = true } = {}) {

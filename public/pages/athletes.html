@@ -1,0 +1,61 @@
+<div class="stack">
+  <div class="page-head">
+    <div>
+      <h1>Athletes</h1>
+      <p class="lede">Contacts on the roster. Search by name or email, then filter by sport, team or status.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="add-athlete">Add athlete</button>
+  </div>
+  <form class="filters" id="filters">
+    <label class="field grow">
+      <span>Search</span>
+      <input id="q" type="search" name="q" placeholder="Name or email" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Sport</span>
+      <select id="sport" name="sport">
+        <option value="">All sports</option>
+        <option value="badminton">Badminton</option>
+        <option value="swimming">Swimming</option>
+        <option value="running">Running</option>
+        <option value="strength">Strength</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Team</span>
+      <select id="team" name="team"><option value="">All teams</option></select>
+    </label>
+    <label class="field">
+      <span>Status</span>
+      <select id="status" name="status">
+        <option value="">Any status</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+    </label>
+    <label class="check" for="not-seen">
+      <input id="not-seen" type="checkbox">
+      Not seen in 4+ weeks
+    </label>
+  </form>
+  <p class="hint" id="result-count" aria-live="polite">Loading…</p>
+  <section class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Sport</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th>Last seen</th>
+            <th>Plan</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="athlete-rows"><tr><td colspan="7" class="state">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p id="athlete-empty" class="empty" hidden>No athletes match. Try a different search or filter.</p>
+  </section>
+</div>
