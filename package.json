@@ -1,0 +1,15 @@
+{
+  "name": "courtside",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Courtside, a local CRM for an independent sports coach.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "seed": "node --disable-warning=ExperimentalWarning seed.js",
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}
