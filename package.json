@@ -10,6 +10,7 @@
   "scripts": {
     "seed": "node --disable-warning=ExperimentalWarning seed.js",
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "test": "node --disable-warning=ExperimentalWarning --test"
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1",
+    "test:e2e": "playwright test"
   }
 }
