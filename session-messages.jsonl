@@ -1,0 +1,4 @@
+{"role":"user","sent_at":"2026-12-12T09:52:00Z","text":"Start this Project."}
+{"role":"user","sent_at":"2026-12-12T09:53:00Z","text":"@courtside-prompt.md execute"}
+{"role":"user","sent_at":"2026-12-12T11:32:00Z","text":"create a public repository in my github and attach the screenshots in the read me file, name it as courtside crm, also genreate a jsonl basically an export of all messages i have sent through out the sessions"}
+{"role":"user","sent_at":"2026-12-12T11:32:00Z","text":"thorugh out this session"}

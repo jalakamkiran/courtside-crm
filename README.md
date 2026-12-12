@@ -1,4 +1,4 @@
-# Courtside
+# Courtside CRM
 
 Courtside is a local CRM for an independent sports coach. The usual CRM words map like this:
 
@@ -10,6 +10,38 @@ Courtside is a local CRM for an independent sports coach. The usual CRM words ma
 | Activities | Sessions and coach notes |
 
 The roster, sessions, notes, and plans are synthetic. Names are fictional, phones use the 555-01 exchange, and emails use example.com. The footer says so too.
+
+## Screenshots
+
+Laptop width is 1440px. Phone width is 390px.
+
+### Dashboard
+
+![Dashboard at 1440px, with KPIs, weekly sessions, attendance, plans by stage, and training load](docs/screenshots/dashboard-1440.png)
+
+### Athletes
+
+![Athlete roster at 1440px, with search, filters, and the contact table](docs/screenshots/athletes-1440.png)
+
+### Athlete detail
+
+![Athlete detail at 1440px, with profile, current plan, weekly charts, and sessions](docs/screenshots/athlete-detail-1440.png)
+
+### Plans
+
+![Plans kanban at 1440px, one column for each stage](docs/screenshots/plans-1440.png)
+
+### Leaderboard
+
+![Leaderboard at 1440px, ranked by attendance streak](docs/screenshots/leaderboard-1440.png)
+
+### Mobile
+
+![Dashboard at 390px](docs/screenshots/dashboard-390.png)
+
+![Athlete roster at 390px, with each athlete stacked as a card](docs/screenshots/athletes-390.png)
+
+![Plans at 390px, with stages stacked instead of side by side](docs/screenshots/plans-390.png)
 
 ## Requirements
 
