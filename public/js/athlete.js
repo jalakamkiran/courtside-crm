@@ -1,6 +1,6 @@
 import { api, meta, teamOptions } from "./api.js";
 import { areaChart, barChart } from "./charts.js";
-import { SPORTS, STATUSES, formatDate, formatNumber, sportLabel } from "./format.js";
+import { SPORTS, STATUSES, formatDate, formatNumber, formatRate, sportLabel } from "./format.js";
 import { initShell } from "./shell.js";
 import { confirmAction, el, openForm, showBanner, toast } from "./ui.js";
 
@@ -83,13 +83,13 @@ function renderSessions() {
     edit.addEventListener("click", () => editSession(session));
     remove.addEventListener("click", () => deleteSession(session));
     body.append(el("tr", {}, [
-      el("td", {}, formatDate(session.sessionDate)),
-      el("td", {}, sportLabel(session.sport)),
-      el("td", { class: "num" }, `${session.durationMin} min`),
-      el("td", { class: "num" }, String(session.intensity)),
-      el("td", { class: "num" }, formatNumber(session.load)),
-      el("td", {}, session.attended ? badge("Yes", "active") : badge("No", "miss")),
-      el("td", {}, el("div", { class: "actions" }, [edit, remove])),
+      el("td", { "data-label": "Date" }, formatDate(session.sessionDate)),
+      el("td", { "data-label": "Sport" }, sportLabel(session.sport)),
+      el("td", { class: "num", "data-label": "Duration" }, `${session.durationMin} min`),
+      el("td", { class: "num", "data-label": "Intensity" }, String(session.intensity)),
+      el("td", { class: "num", "data-label": "Load" }, formatNumber(session.attended ? session.load : 0)),
+      el("td", { "data-label": "Attended" }, session.attended ? badge("Yes", "active") : badge("No", "miss")),
+      el("td", { "data-label": "Actions" }, el("div", { class: "actions" }, [edit, remove])),
     ]));
   }
 }
@@ -137,7 +137,7 @@ function renderCharts(weekly) {
     emptyText: "No sessions in this range yet.",
     subtitle: "Share of logged sessions attended · vertical axis is percent",
     points: weekly.points.map((point) => ({ ...point, value: point.attendanceRate })),
-    format: (value) => `${Math.round(value)}%`,
+    format: formatRate,
   });
 }
 

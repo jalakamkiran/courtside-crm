@@ -64,13 +64,15 @@ function render(rows) {
   wrap.hidden = false;
   for (const row of rows) {
     const change = formatChange(row.change);
+    const valueLabel = document.getElementById("value-head").textContent;
+    const changeLabel = document.getElementById("change-head").textContent;
     body.append(el("tr", { class: row.highlight ? "top" : "" }, [
-      el("td", {}, el("span", { class: "rank" }, String(row.rank))),
-      el("td", {}, el("a", { href: `/athletes/${row.athleteId}` }, row.name)),
-      el("td", {}, sportLabel(row.sport)),
-      el("td", {}, row.teamName || "—"),
-      el("td", { class: "num" }, formatNumber(row.value)),
-      el("td", { class: change.className }, change.text),
+      el("td", { "data-label": "Rank" }, el("span", { class: "rank" }, String(row.rank))),
+      el("td", { "data-label": "Athlete" }, el("a", { href: `/athletes/${row.athleteId}` }, row.name)),
+      el("td", { "data-label": "Sport" }, sportLabel(row.sport)),
+      el("td", { "data-label": "Team" }, row.teamName || "—"),
+      el("td", { class: "num", "data-label": valueLabel }, formatNumber(row.value)),
+      el("td", { class: change.className, "data-label": changeLabel }, change.text),
     ]));
   }
 }

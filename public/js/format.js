@@ -30,6 +30,11 @@ export function formatNumber(value) {
   return numberFormat.format(Number(value) || 0);
 }
 
+export function formatRate(value) {
+  const rounded = Math.round(Number(value) * 10) / 10;
+  return `${rounded}%`;
+}
+
 export function formatChange(value) {
   const number = Number(value) || 0;
   const text = numberFormat.format(Math.abs(number));

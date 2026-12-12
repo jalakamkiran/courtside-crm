@@ -1,6 +1,6 @@
 import { api } from "./api.js";
 import { areaChart, barChart, horizontalBarChart, stackedBarChart } from "./charts.js";
-import { formatChange, formatDate, formatNumber } from "./format.js";
+import { formatChange, formatDate, formatNumber, formatRate } from "./format.js";
 import { initShell } from "./shell.js";
 import { el, showBanner } from "./ui.js";
 
@@ -43,10 +43,10 @@ function renderRecent(rows) {
   wrap.hidden = false;
   for (const row of rows) {
     body.append(el("tr", {}, [
-      el("td", {}, formatDate(row.at)),
-      el("td", {}, el("a", { href: `/athletes/${row.athleteId}` }, row.athleteName)),
-      el("td", {}, row.type === "note" ? "Note" : "Session"),
-      el("td", {}, row.summary),
+      el("td", { "data-label": "When" }, formatDate(row.at)),
+      el("td", { "data-label": "Athlete" }, el("a", { href: `/athletes/${row.athleteId}` }, row.athleteName)),
+      el("td", { "data-label": "Type" }, row.type === "note" ? "Note" : "Session"),
+      el("td", { "data-label": "Detail" }, row.summary),
     ]));
   }
 }
@@ -103,7 +103,7 @@ async function load() {
       max: 100,
       subtitle: `Overall ${data.rate}% (${formatNumber(data.attended)} of ${formatNumber(data.total)}) · vertical axis is percent`,
       points: data.points.map((point) => ({ ...point, value: point.rate })),
-      format: (value) => `${Math.round(value)}%`,
+      format: formatRate,
     });
   } else fail(attendanceCard, "Attendance rate");
 

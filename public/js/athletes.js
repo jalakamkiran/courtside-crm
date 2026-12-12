@@ -103,13 +103,13 @@ function render(athletes) {
     edit.addEventListener("click", () => editAthlete(athlete));
     remove.addEventListener("click", () => deleteAthlete(athlete));
     body.append(el("tr", {}, [
-      el("td", {}, el("a", { href: `/athletes/${athlete.id}` }, athlete.name)),
-      el("td", {}, sportLabel(athlete.sport)),
-      el("td", {}, athlete.teamName || "—"),
-      el("td", {}, badge(athlete.status === "active" ? "Active" : "Inactive", athlete.status === "active")),
-      el("td", {}, athlete.lastSeen ? formatDate(athlete.lastSeen) : "Not yet"),
-      el("td", {}, athlete.plan ? badge(athlete.plan.stage, athlete.plan.stage === "Active") : "—"),
-      el("td", {}, el("div", { class: "actions" }, [edit, remove])),
+      el("td", { "data-label": "Name" }, el("a", { href: `/athletes/${athlete.id}` }, athlete.name)),
+      el("td", { "data-label": "Sport" }, sportLabel(athlete.sport)),
+      el("td", { "data-label": "Team" }, athlete.teamName || "—"),
+      el("td", { "data-label": "Status" }, badge(athlete.status === "active" ? "Active" : "Inactive", athlete.status === "active")),
+      el("td", { "data-label": "Last seen" }, athlete.lastSeen ? formatDate(athlete.lastSeen) : "Not yet"),
+      el("td", { "data-label": "Plan" }, athlete.plan ? badge(athlete.plan.stage, athlete.plan.stage === "Active") : "—"),
+      el("td", { "data-label": "Actions" }, el("div", { class: "actions" }, [edit, remove])),
     ]));
   }
 }
